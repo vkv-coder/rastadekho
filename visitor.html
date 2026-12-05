@@ -674,8 +674,12 @@ async function loadProject(){
   project = proj;
   document.getElementById('projTitle').innerHTML = proj.name + ' — Rasta<span style="color:var(--path)">Dekho</span>';
 
-  const { data: n } = await sb.from('rd_nodes').select('*').eq('project_id', proj.id);
-  const { data: e } = await sb.from('rd_edges').select('*').eq('project_id', proj.id);
+  const { data: n, error: nErr } = await sb.from('rd_nodes').select('*').eq('project_id', proj.id);
+  const { data: e, error: eErr } = await sb.from('rd_edges').select('*').eq('project_id', proj.id);
+  if(nErr || eErr){
+    document.getElementById('loadingMsg').textContent = 'Could not load the map. Please try again.';
+    return;
+  }
   nodes = {}; (n||[]).forEach(row => nodes[row.id] = row);
   edgeList = e || [];
   buildGraph();

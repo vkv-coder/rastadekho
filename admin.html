@@ -254,7 +254,8 @@ function slugify(str){
 }
 
 async function loadProjectList(){
-  const { data } = await sb.from('rd_projects').select('*').order('created_at',{ascending:true});
+  const { data, error } = await sb.from('rd_projects').select('*').order('created_at',{ascending:true});
+  if(error){ alert('Could not load project list: ' + error.message); }
   const sel = document.getElementById('projectSelect');
   sel.innerHTML = '<option value="">-- select --</option>';
   (data||[]).forEach(p=>{
